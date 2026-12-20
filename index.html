@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Graduate&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:#231f20;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center}
 .word text{font:400 58px "Graduate",serif;letter-spacing:2px}.word .b{fill:#231F20;stroke:#231F20;stroke-width:10px;stroke-linejoin:round}.word .f{fill:#A32035;stroke:#fff;stroke-width:3.4px;paint-order:stroke}
-.h{width:130px;margin:0 auto;animation:hin 1s cubic-bezier(.2,.8,.2,1) both}.word{width:270px;margin:16px auto 0;display:block;animation:win .7s ease .45s both}
+.h{width:150px;margin:0 auto;animation:hin 1s cubic-bezier(.2,.8,.2,1) both}.word{width:300px;margin:18px auto 0;display:block;animation:win .7s ease .45s both}
 p{margin:22px 0 0;color:#5b5557;font-size:16px;animation:win .6s ease .8s both}
 a.go{display:inline-block;margin-top:20px;background:#A32035;color:#fff;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:6px;animation:win .6s ease .9s both}
 small{display:block;margin-top:14px;color:#8a8486;font-size:13px}
@@ -46,15 +46,19 @@ small{display:block;margin-top:14px;color:#8a8486;font-size:13px}
 </clipPath>
 </defs>
 </svg></div>
-<svg class="word" viewBox="0 0 400 74" aria-hidden="true"><g transform="skewX(-10) translate(12 0)">
+<svg class="word" viewBox="0 0 400 74" aria-hidden="true"><g id="wg" transform="skewX(-10) translate(12 0)">
 <text x="200" y="60" text-anchor="middle" class="b">F O R D S</text><text x="200" y="60" text-anchor="middle" class="f">F O R D S</text></g></svg>
-<p>Haverford team bingo. Go to games, fill your team's card.</p>
-<a class="go" id="go" href="https://script.google.com/a/macros/haverford.edu/s/AKfycbzWEqaaBFPcbNJrGSHFAK4lL9jJTFtvy_NVMHNSa5p0jKPBXNjpMeT-QqhMwevoarlwzg/exec">Open F O R D S</a>
-<small>Opening the app… Sign in with your Haverford Google account.</small>
+<noscript><a class="go" href="https://script.google.com/a/macros/haverford.edu/s/AKfycbzWEqaaBFPcbNJrGSHFAK4lL9jJTFtvy_NVMHNSa5p0jKPBXNjpMeT-QqhMwevoarlwzg/exec">Open F O R D S</a></noscript>
 </main>
 <script>
+  // Center F O R D S under the H once the font is in.
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    var h = document.querySelector('.h svg').getBoundingClientRect(), g = document.getElementById('wg');
+    var t = g.getBoundingClientRect(), w = document.querySelector('.word').getBoundingClientRect().width;
+    if (w) g.setAttribute('transform', 'skewX(-10) translate(' + (12 + ((h.left + h.right) / 2 - (t.left + t.right) / 2) * 400 / w).toFixed(2) + ' 0)');
+  });
   // People land here from a shared link; send them on to the app after the logo plays.
-  setTimeout(function () { location.replace(document.getElementById('go').href); }, 1800);
+  setTimeout(function () { location.replace('https://script.google.com/a/macros/haverford.edu/s/AKfycbzWEqaaBFPcbNJrGSHFAK4lL9jJTFtvy_NVMHNSa5p0jKPBXNjpMeT-QqhMwevoarlwzg/exec'); }, 1300);
 </script>
 </body>
 </html>
